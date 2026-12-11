@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虚幻引擎相关知识解读</title>
+<meta name="description" content="从零基础到熟练使用虚幻引擎（Unreal Engine 5）：发展概述、安装、编辑器操作、核心概念、场景、材质、光照、蓝图、制作游戏、动画、UI、C++、优化打包、防踩坑、AI 结合与展厅设计的图文互动学习网页">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/ue.css">
+<script>try{var t=localStorage.getItem('ue-kb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="topbar-title" href="#top">虚幻引擎相关知识解读</a>
+  <button class="icon-btn theme-btn" data-theme-toggle aria-label="切换深浅色">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-mark">UE</div>
+    <div>
+      <div class="brand-name">虚幻引擎知识解读</div>
+      <div class="brand-sub">从小白到熟练 · 互动学习版</div>
+    </div>
+    <button class="icon-btn theme-btn desk-only" data-theme-toggle aria-label="切换深浅色">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="search" type="search" placeholder="搜索：蓝图、Lumen、打包、展厅…" autocomplete="off">
+  </div>
+  <div id="searchResults" class="search-results" hidden></div>
+  <nav id="nav" class="nav"></nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <div class="eyebrow">知识讲解 · Unreal Engine 5</div>
+      <h1>虚幻引擎<br>相关知识解读</h1>
+      <p class="lead">一条从<b>完全零基础</b>到<b>独立做出游戏和展厅</b>的学习路线。内容涵盖编辑器操作、场景、材质、灯光、蓝图、角色动画、UI、性能优化和打包，还有 AI 结合与展厅设计。重要概念都可以在页面里直接拖动、点击，亲手试一试。</p>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 300">
+        <defs>
+          <linearGradient id="ue-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3352"/><stop offset="1" stop-color="#f2994a"/></linearGradient>
+        </defs>
+        <rect x="10" y="20" width="340" height="230" rx="14" fill="#1d2029"/>
+        <rect x="10" y="20" width="340" height="24" rx="12" fill="#2a2e3a"/><rect x="10" y="32" width="340" height="12" fill="#2a2e3a"/>
+        <circle cx="26" cy="32" r="4" fill="#ff5f57"/><circle cx="40" cy="32" r="4" fill="#febc2e"/><circle cx="54" cy="32" r="4" fill="#28c840"/>
+        <rect x="18" y="52" width="220" height="140" rx="6" fill="url(#ue-sky)"/>
+        <circle cx="190" cy="140" r="16" fill="#ffd166"/>
+        <path d="M18 192l50-46 36 28 44-50 50 44 40-24v48z" fill="#3a4466"/>
+        <path d="M18 192l60-26 50 16 60-22 50 18v14z" fill="#253049"/>
+        <g transform="translate(110 150)"><path d="M0 0v-30" stroke="#ff4d4f" stroke-width="3"/><path d="M0 0h30" stroke="#3ccf8a" stroke-width="3"/><path d="M0 0l-20 14" stroke="#4da3ff" stroke-width="3"/><rect x="-8" y="-8" width="16" height="16" fill="#fff" opacity=".9"/></g>
+        <rect x="246" y="52" width="96" height="60" rx="6" fill="#2a2e3a"/>
+        <g fill="#5b6478"><rect x="254" y="62" width="70" height="6" rx="3"/><rect x="254" y="76" width="56" height="6" rx="3"/><rect x="254" y="90" width="64" height="6" rx="3"/></g>
+        <rect x="246" y="120" width="96" height="72" rx="6" fill="#2a2e3a"/>
+        <g fill="#5b6478"><rect x="254" y="130" width="40" height="6" rx="3"/><rect x="254" y="144" width="80" height="6" rx="3"/><rect x="254" y="158" width="60" height="6" rx="3"/><rect x="254" y="172" width="74" height="6" rx="3"/></g>
+        <rect x="18" y="200" width="324" height="42" rx="6" fill="#2a2e3a"/>
+        <g><rect x="28" y="208" width="60" height="26" rx="4" fill="#c0392b"/><text x="34" y="225" font-size="9" fill="#fff" font-family="sans-serif">Event</text>
+        <path d="M88 221C110 221 110 221 128 221" stroke="#fff" stroke-width="2" fill="none"/>
+        <rect x="128" y="208" width="70" height="26" rx="4" fill="#2f6fd6"/><text x="134" y="225" font-size="9" fill="#fff" font-family="sans-serif">Function</text>
+        <path d="M198 221C220 221 220 221 238 221" stroke="#fff" stroke-width="2" fill="none"/>
+        <rect x="238" y="208" width="70" height="26" rx="4" fill="#2f6fd6"/><text x="244" y="225" font-size="9" fill="#fff" font-family="sans-serif">Print</text></g>
+        <path d="M300 268l14 18 6-12 12-4z" fill="#ffd166"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="map-wrap">
+    <h2 class="block-title">学习路线：六个阶段</h2>
+    <p class="block-sub">按阶段顺序学习，每个阶段都配有实践任务。第 00 章有可以打勾记录进度的学习清单（进度保存在你的浏览器里）。</p>
+    <div class="stages">
+      <a href="#ch-guide" style="--cc:#64748b"><b>阶段 0 · 认识</b><small>00 学习路线、01 发展概述</small></a>
+      <a href="#ch-install" style="--cc:#0fa89b"><b>阶段 1 · 入门</b><small>02 安装、03 编辑器操作、04 核心概念</small></a>
+      <a href="#ch-level" style="--cc:#4a63f5"><b>阶段 2 · 基础</b><small>05 场景、06 材质、07 光照与渲染</small></a>
+      <a href="#ch-blueprint" style="--cc:#e8590c"><b>阶段 3 · 做游戏</b><small>08 蓝图、09 第一个游戏、10 角色、11 UI/特效</small></a>
+      <a href="#ch-cpp" style="--cc:#8b5cf6"><b>阶段 4 · 进阶</b><small>12 C++、13 优化打包、14 防踩坑</small></a>
+      <a href="#ch-ai" style="--cc:#e2508f"><b>阶段 5 · 拓展</b><small>15 AI 结合、16 展厅设计、17 自测</small></a>
+    </div>
+    <h2 class="block-title">全部章节</h2>
+    <div class="chapter-grid" id="chapterGrid"></div>
+  </section>
+
+  <div id="chapters"></div>
+
+  <footer class="foot">
+    <p>虚幻引擎相关知识解读 · 知识讲解系列</p>
+    <p class="muted">本页内容以虚幻引擎 5（UE5）为准，结合官方文档和通行做法整理。版本号、授权政策和新功能以截至 2026 年年中前的公开信息为基础，引擎更新频繁，菜单位置和功能名称可能随版本变化，请以 Epic Games 官方文档为准。“虚幻”“Unreal”及相关标识为 Epic Games 的商标；本页为非官方学习资料。互动演示均为原理示意。</p>
+  </footer>
+</main>
+
+<button class="totop" id="totop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 14l6-6 6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="assets/chapters/00-guide.js"></script>
+<script src="assets/chapters/01-history.js"></script>
+<script src="assets/chapters/02-install.js"></script>
+<script src="assets/chapters/03-editor.js"></script>
+<script src="assets/chapters/04-concepts.js"></script>
+<script src="assets/chapters/05-level.js"></script>
+<script src="assets/chapters/06-material.js"></script>
+<script src="assets/chapters/07-lighting.js"></script>
+<script src="assets/chapters/08-blueprint.js"></script>
+<script src="assets/chapters/09-firstgame.js"></script>
+<script src="assets/chapters/10-character.js"></script>
+<script src="assets/chapters/11-ui-vfx.js"></script>
+<script src="assets/chapters/12-cpp.js"></script>
+<script src="assets/chapters/13-optimize.js"></script>
+<script src="assets/chapters/14-pitfalls.js"></script>
+<script src="assets/chapters/15-ai.js"></script>
+<script src="assets/chapters/16-hall.js"></script>
+<script src="assets/chapters/17-quiz.js"></script>
+<script src="assets/demos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
