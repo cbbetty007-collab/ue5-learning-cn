@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从第一个场景到互动数字展厅。跟着 18 个图文单元学习 UE5，并用浏览器里的小实验理解材质、灯光和蓝图。">
+  <meta property="og:title" content="虚幻引擎知识解读 · UE5 互动学习站">
+  <meta property="og:description" content="18 个图文单元，从编辑器操作到可交互的数字展厅。">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="noindex">
+  <title>虚幻引擎知识解读 · UE5 互动学习站</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/lessons.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar">
+  <button class="icon-button menu" id="menu" data-icon="menu" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false"></button>
+  <a class="brand" href="#top"><span class="brand-icon" data-icon="cube"></span><span>虚幻引擎知识解读<small>UNREAL ENGINE 5</small></span></a>
+  <div class="top-actions">
+    <button class="search-trigger" data-action="search" aria-label="搜索章节"><span data-icon="search"></span><span>搜索章节</span><kbd>/</kbd></button>
+    <button class="icon-button" id="theme" data-icon="sun" aria-label="切换为浅色模式"></button>
+    <button class="icon-button" id="share" data-icon="share" aria-label="分享当前页面"></button>
+  </div>
+</header>
+<div class="shell">
+  <aside id="sidebar" class="sidebar" aria-label="学习目录">
+    <div class="sidebar-body">
+      <a class="overview-link" href="#top"><span data-icon="grid"></span>课程总览</a>
+      <nav id="outline" aria-label="章节目录"></nav>
+    </div>
+    <div class="sidebar-progress"><div><b>学习进度</b><span id="progress-count">0 / 18</span></div><progress id="progress" value="0" max="18" aria-label="已完成章节数"></progress></div>
+  </aside>
+  <button class="scrim" id="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main" tabindex="-1">
+    <div id="home">
+      <section class="hero" aria-labelledby="site-title">
+        <div class="hero-text">
+          <div class="eyebrow"><span data-icon="spark"></span> UE5 图文互动学习</div>
+          <h1 id="site-title">虚幻引擎<span>相关知识解读</span></h1>
+          <p>从看懂编辑器，到做出一间能走进去、有互动的数字展厅。按章节学习，用浏览器里的小实验理解材质、灯光与蓝图。</p>
+          <div class="hero-actions"><a class="button primary" id="start" href="#ch-guide"><span data-icon="play"></span><span>开始学习</span></a><a class="button secondary" href="#ch-hall"><span data-icon="box"></span>展厅案例</a></div>
+        </div>
+        <figure class="hero-image"><img src="assets/gallery.webp" width="1440" height="960" alt="紫色天光照亮一座展台，青铜面具位于数字展厅中央"><figcaption><span data-icon="image"></span>三星堆主题数字展厅 · 概念图</figcaption></figure>
+      </section>
+      <section class="course" id="course" aria-labelledby="course-title">
+        <div class="section-heading"><div><h2 id="course-title">学习路线</h2><p>按阶段浏览，也可以从你想解决的问题开始。</p></div><span class="metadata">6 个阶段 · 18 个章节</span></div>
+        <div id="filters" class="filters" role="group" aria-label="按阶段筛选"></div>
+        <div id="chapter-grid" class="chapter-grid"></div>
+      </section>
+      <section class="labs" aria-labelledby="labs-title">
+        <div class="section-heading"><div><h2 id="labs-title">互动实验</h2><p>在浏览器里操作，先看到变化，再回到 UE5 练习。</p></div></div>
+        <div id="lab-links" class="lab-links"></div>
+      </section>
+    </div>
+    <article id="lesson" hidden></article>
+    <footer class="footer"><span>虚幻引擎知识解读 · 非官方教学资料</span><a href="https://dev.epicgames.com/documentation/zh-cn/unreal-engine/" target="_blank" rel="noopener">Epic Games 官方文档</a></footer>
+    <noscript><p>请启用浏览器的 JavaScript，以使用章节目录、搜索和互动实验。<a href="https://dev.epicgames.com/documentation/zh-cn/unreal-engine/">查看官方教学文档</a></p></noscript>
+  </main>
+</div>
+<dialog id="search-dialog" aria-labelledby="search-title">
+  <div class="dialog-heading"><h2 id="search-title">搜索章节</h2><button class="icon-button" id="search-close" data-icon="close" aria-label="关闭搜索"></button></div>
+  <label class="search-field"><span data-icon="search"></span><span class="visually-hidden">章节关键词</span><input type="search" id="search-input" placeholder="例如 蓝图、Lumen、展厅" autocomplete="off"></label>
+  <p class="visually-hidden" id="search-status" aria-live="polite"></p>
+  <div id="search-results" class="search-results" aria-label="搜索结果"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
